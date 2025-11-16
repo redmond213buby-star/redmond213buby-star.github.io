@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Турнир по CS2 | Регистрация</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .logo {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ff4655;
+            text-shadow: 0 0 10px rgba(255, 70, 85, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .tournament-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-card h3 {
+            color: #ff4655;
+            margin-bottom: 10px;
+        }
+
+        .prize-pool {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .registration-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #ff4655;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4655;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .player-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #ff4655, #ff6b7a);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: block;
+            margin: 30px auto 0;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 70, 85, 0.4);
+        }
+
+        .rules {
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .rules h3 {
+            color: #ff4655;
+            margin-bottom: 15px;
+        }
+
+        .rules ul {
+            list-style-position: inside;
+            line-height: 1.6;
+        }
+
+        .rules li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .player-fields {
+                grid-template-columns: 1fr;
+            }
+            
+            .registration-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">CS2 TOURNAMENT</div>
+            <div class="subtitle">КИБЕРСПОРТИВНЫЙ ТУРНИР | РЕГИСТРАЦИЯ КОМАНД</div>
+        </header>
+
+        <div class="tournament-info">
+            <div class="info-card">
+                <h3>ПРИЗОВОЙ ФОНД</h3>
+                <div class="prize-pool">2500</div>
+            </div>
+            <div class="info-card">
+                <h3>ДАТА ПРОВЕДЕНИЯ</h3>
+                <p>19 Декабря 2025</p>
+            </div>
+            <div class="info-card">
+                <h3>ФОРМАТ</h3>
+                <p>5 на 5 | BO1</p>
+            </div>
+            <div class="info-card">
+                <h3>РЕГИСТРАЦИЯ ДО</h3>
+                <p>18 Декабря 2025</p>
+            </div>
+        </div>
+
+        <form class="registration-form" id="registrationForm">
+            <div class="form-section">
+                <h3>ИНФОРМАЦИЯ О КОМАНДЕ</h3>
+                
+                <div class="form-group">
+                    <label for="teamName">Название команды *</label>
+                    <input type="text" id="teamName" name="teamName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainName">Имя капитана *</label>
+                    <input type="text" id="captainName" name="captainName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainEmail">Email капитана *</label>
+                    <input type="email" id="captainEmail" name="captainEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="captainPhone">Телефон капитана *</label>
+                    <input type="tel" id="captainPhone" name="captainPhone" required>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>СОСТАВ КОМАНДЫ</h3>
+                
+                <div class="player-fields">
+                    <div class="form-group">
+                        <label for="player1">Игрок 1 (Капитан) *</label>
+                        <input type="text" id="player1" name="player1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player2">Игрок 2 *</label>
+                        <input type="text" id="player2" name="player2" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player3">Игрок 3 *</label>
+                        <input type="text" id="player3" name="player3" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player4">Игрок 4 *</label>
+                        <input type="text" id="player4" name="player4" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player5">Игрок 5 *</label>
+                        <input type="text" id="player5" name="player5" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="player6">Запасной игрок (опционально)</label>
+                        <input type="text" id="player6" name="player6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ</h3>
+                
+                <div class="form-group">
+                    <label for="teamExperience">Опыт команды</label>
+                    <select id="teamExperience" name="teamExperience">
+                        <option value="beginner">Начинающая</option>
+                        <option value="amateur">Любительская</option>
+                        <option value="semi-pro">Полу-профессиональная</option>
+                        <option value="pro">Профессиональная</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="source">Откуда узнали о турнире?</label>
+                    <select id="source" name="source">
+                        <option value="vk">ВКонтакте</option>
+                        <option value="twitter">Twitter/X</option>
+                        <option value="friend">От друзей</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">ЗАРЕГИСТРИРОВАТЬ КОМАНДУ</button>
+        </form>
+
+        <div class="rules">
+            <h3>ПРАВИЛА ТУРНИРА</h3>
+            <ul>
+                <li>Состав команды: 5 основных игроков + 1 запасной (опционально)</li>
+                <li>Все игроки должны иметь легальные копии CS2</li>
+                <li>Запрещено использование читов и стороннего ПО</li>
+                <li>Расписание матчей будет опубликовано за 3 дня до турнира</li>
+                <li>Организаторы оставляют за собой право вносить изменения в регламент</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Здесь должна быть логика отправки данных на сервер
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Временное сообщение об успехе
+            alert('Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
